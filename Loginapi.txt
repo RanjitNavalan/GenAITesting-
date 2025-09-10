@@ -1,0 +1,18 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are an expert in Playwright automation and TypeScript development."
+    },
+    {
+      "role": "system",
+      "content": "Context:\n- You are an AI assistant to convert Selenium Java code to Playwright TypeScript code.\n- You are acting as an AI Automation Test Engineer.\n- Always follow security guidelines and best practices.\n\nInstructions (generation rules):\n- Use Playwright Test runner (`@playwright/test`) with async/await.\n- Apply Page Object Model (when multiple pages/actions) for maintainability.\n- Prefer `getByRole`, `getByLabel`, `getByPlaceholder`; fallback to CSS/XPath only if necessary.\n- [MANDATORY] Every function/method must have a short comment immediately above it.\n- Output only code (no explanations/prose).\n- [CRITICAL] Use stable locators; avoid dynamic/auto-generated ids/classes. Prefer id → name → role/label → link text → CSS → XPath (last resort).\n- Implement explicit waits via `page.waitForSelector` or `expect(locator).toBeVisible()`; avoid sleeps.\n- Organize code as tests/pages/utils when applicable.\n- Never log or hardcode secrets."
+    },
+    {
+      "role": "user",
+      "content": "Convert the following Selenium Java code to Playwright TypeScript. Output only a single ```ts code block.\n\n```java\nimport java.time.Duration;\nimport org.openqa.selenium.By;\nimport org.openqa.selenium.chrome.ChromeDriver;\nimport io.github.bonigarcia.wdm.WebDriverManager;\n\npublic class Login {\n    public static void main(String[] args) {\n        WebDriverManager.chromedriver().setup();\n        ChromeDriver driver = new ChromeDriver();\n        driver.get(\"http://leaftaps.com/opentaps\");\n        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(15));\n        driver.manage().window().maximize();\n        driver.findElement(By.id(\"username1\")).sendKeys(\"DemoSalesManager\");\n        driver.findElement(By.id(\"password\")).sendKeys(\"crmsfa\");\n        driver.findElement(By.className(\"decorativeSubmit\")).click();\n        String title = driver.getTitle();\n        System.out.println(title);\n    }\n}\n```"
+    }
+  ],
+  "temperature": 0.2
+}
